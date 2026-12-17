@@ -7,8 +7,8 @@ const leer = (ruta) => fs.readFileSync(new URL(`../${ruta}`, import.meta.url), '
 const carta = JSON.parse(leer('data/carta.json'));
 const grupo = (id) => carta.secciones.flatMap((s) => s.grupos).find((g) => g.id === id);
 
-test('conteo de items por grupo igual al PDF', () => {
-  const esperado = { calientes: 8, frias: 6, combos: 4, dulce: 4, salado: 6, spritz: 8, birras: 7, 'sin-alcohol': 6, picar: 3 };
+test('conteo de items por grupo igual a la hoja', () => {
+  const esperado = { calientes: 7, frias: 7, combos: 4, dulce: 5, salado: 5, spritz: 8, birras: 6, 'sin-alcohol': 5, picar: 7, 'sodas-botanicas': 6, 'spritz-de-autor': 3, 'cocteles-con-vino': 3 };
   for (const [id, n] of Object.entries(esperado)) assert.equal(grupo(id).items.length, n, id);
 });
 
@@ -21,7 +21,10 @@ test('precios de control', () => {
   assert.equal(p('spritz', 'Aperol Spritz'), 28);
   assert.equal(p('birras', 'Peroni Nastro Azzurro'), 15);
   assert.equal(p('sin-alcohol', 'Sanpellegrino Zero'), 13.9);
-  assert.equal(p('picar', 'Tabla madurados-queso'), 65);
+  assert.equal(p('picar', 'Tabla madurados-quesos'), 75);
+  assert.equal(p('sodas-botanicas', 'Costa dorada'), 16);
+  assert.equal(p('spritz-de-autor', 'Hugo spritz'), 28);
+  assert.equal(p('cocteles-con-vino', 'Tinto de verano'), 22);
 });
 
 test('formatoPrecio', () => {
@@ -51,10 +54,18 @@ test('carta.html y carta-en.html están generadas con los datos actuales', async
   assert.ok(leer('carta-en.html').includes(cartaAHtml(carta, traducirEn)));
 });
 
+test('cada botón del índice lleva a una sección o grupo de la carta', () => {
+  for (const pagina of ['carta.html', 'carta-en.html']) {
+    const html = leer(pagina);
+    const indice = html.match(/<nav class="carta__indice"[^]*?<\/nav>/)[0];
+    for (const [, id] of indice.matchAll(/href="#([^"]+)"/g)) assert.match(html, new RegExp(`id="${id}"`), `${pagina} #${id}`);
+  }
+});
+
 test('la carta en inglés tiene traducidos todos los títulos y detalles actuales', async () => {
   const { traducirEn } = await import('../js/carta-en.js');
   const textos = carta.secciones.flatMap((s) => [s.titulo, ...s.grupos.flatMap((g) => [g.titulo, ...g.items.map((i) => i.detalle).filter(Boolean)])]);
-  for (const t of textos) if (!['Combos', 'x12'].includes(t)) assert.notEqual(traducirEn(t), t, t);
+  for (const t of textos) if (!['Combos', 'Botanici', 'x10', 'Sauvignon Blanc'].includes(t)) assert.notEqual(traducirEn(t), t, t);
 });
 
 test('hojaACarta arma secciones, grupos, ids conocidos y promos', async () => {

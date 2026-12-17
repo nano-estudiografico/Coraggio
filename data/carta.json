@@ -5,6 +5,32 @@
       "titulo": "Café",
       "grupos": [
         {
+          "id": "combos",
+          "titulo": "Combos",
+          "items": [
+            {
+              "nombre": "Combo Dolce",
+              "precio": 18.9,
+              "detalle": "Cappuccino o americano + porción de torta"
+            },
+            {
+              "nombre": "Combo Freddo",
+              "precio": 16.9,
+              "detalle": "Granizado de café o cold brew + pastel salado"
+            },
+            {
+              "nombre": "Combo Due",
+              "precio": 12.9,
+              "detalle": "Café con leche + pastel salado"
+            },
+            {
+              "nombre": "Combo Classico",
+              "precio": 7.9,
+              "detalle": "Tinto + palito de queso, pastel de arequipe o guayaba"
+            }
+          ]
+        },
+        {
           "id": "calientes",
           "titulo": "Bebidas calientes",
           "items": [
@@ -13,23 +39,15 @@
               "precio": 2
             },
             {
-              "nombre": "Espresso",
-              "precio": 4.9
-            },
-            {
-              "nombre": "Café con leche",
-              "precio": 5.9
+              "nombre": "Aromática",
+              "precio": 2.9
             },
             {
               "nombre": "Americano",
               "precio": 5.9
             },
             {
-              "nombre": "Cappuccino",
-              "precio": 6.9
-            },
-            {
-              "nombre": "Latte",
+              "nombre": "Cappuccino o Latte",
               "precio": 6.9
             },
             {
@@ -37,8 +55,14 @@
               "precio": 8.9
             },
             {
-              "nombre": "Aromática",
-              "precio": 2.9
+              "nombre": "Caffè corretto",
+              "precio": 9.9,
+              "detalle": "Con Disaronno"
+            },
+            {
+              "nombre": "Latte amaretto",
+              "precio": 12.9,
+              "detalle": "Con Disaronno"
             }
           ]
         },
@@ -46,6 +70,11 @@
           "id": "frias",
           "titulo": "Bebidas frías",
           "items": [
+            {
+              "nombre": "Chai latte",
+              "precio": 9.9,
+              "detalle": "Caliente o frío"
+            },
             {
               "nombre": "Cold brew",
               "precio": 11.9
@@ -55,47 +84,22 @@
               "precio": 11.9
             },
             {
-              "nombre": "Limonada de café",
-              "precio": 11.9
+              "nombre": "Cold brew amaretto",
+              "precio": 13.9,
+              "detalle": "Con Disaronno"
             },
             {
-              "nombre": "Iced latte",
-              "precio": 12.9
+              "nombre": "Limonada de café",
+              "precio": 11.9
             },
             {
               "nombre": "Granizado de café",
               "precio": 12.9
             },
             {
-              "nombre": "Chai latte",
-              "precio": 9.9,
-              "detalle": "Caliente o frío"
-            }
-          ]
-        },
-        {
-          "id": "combos",
-          "titulo": "Combos",
-          "items": [
-            {
-              "nombre": "Combo Classico",
-              "precio": 7.9,
-              "detalle": "Tinto + palito de queso"
-            },
-            {
-              "nombre": "Combo Due",
-              "precio": 12.9,
-              "detalle": "Latte o café con leche + pastel salado"
-            },
-            {
-              "nombre": "Combo Freddo",
-              "precio": 16.9,
-              "detalle": "Granizado de café o cold brew + pastel salado"
-            },
-            {
-              "nombre": "Combo Dolce",
-              "precio": 18.9,
-              "detalle": "Cappuccino o americano + torta de zanahoria"
+              "nombre": "Iced amaretto",
+              "precio": 15.9,
+              "detalle": "Con Disaronno"
             }
           ]
         },
@@ -104,12 +108,16 @@
           "titulo": "Para acompañar: dulce",
           "items": [
             {
+              "nombre": "Tarta vasca",
+              "precio": 15.9
+            },
+            {
               "nombre": "Torta de zanahoria",
               "precio": 14.9
             },
             {
-              "nombre": "Tarta vasca",
-              "precio": 18.9
+              "nombre": "Torta de chocolate",
+              "precio": 12
             },
             {
               "nombre": "Pastel de arequipe",
@@ -117,7 +125,7 @@
             },
             {
               "nombre": "Pastel de guayaba",
-              "precio": 6.9
+              "precio": 4.9
             }
           ]
         },
@@ -126,16 +134,9 @@
           "titulo": "Para acompañar: salado",
           "items": [
             {
-              "nombre": "Palito de queso",
-              "precio": 6.9
-            },
-            {
-              "nombre": "Pastel de jamón y queso",
-              "precio": 8.9
-            },
-            {
-              "nombre": "Pastel de tocineta",
-              "precio": 8.9
+              "nombre": "Pastel Il Rustico",
+              "precio": 10.9,
+              "detalle": "Salami, pepperoni"
             },
             {
               "nombre": "Pastel de pollo",
@@ -146,9 +147,12 @@
               "precio": 8.9
             },
             {
-              "nombre": "Pastel Il Rustico",
-              "precio": 10.9,
-              "detalle": "Salami, pepperoni y queso crema"
+              "nombre": "Palito de queso",
+              "precio": 6.9
+            },
+            {
+              "nombre": "Pastel de jamón y queso",
+              "precio": 4.9
             }
           ]
         }
@@ -158,6 +162,75 @@
       "id": "aperitivos",
       "titulo": "Aperitivos",
       "grupos": [
+        {
+          "id": "picar",
+          "titulo": "Para picar",
+          "items": [
+            {
+              "nombre": "Pizza Margherita",
+              "precio": 30,
+              "detalle": "Salsa de tomate hecha en casa, mozzarella, tomates secos y albahaca"
+            },
+            {
+              "nombre": "Pizza Salami",
+              "precio": 35,
+              "detalle": "Salsa de tomate hecha en casa, mozzarella y salami"
+            },
+            {
+              "nombre": "Pizza Pepperoni",
+              "precio": 35,
+              "detalle": "Salsa de tomate hecha en casa, mozzarella y pepperoni"
+            },
+            {
+              "nombre": "Pizza Hawaiana",
+              "precio": 35
+            },
+            {
+              "nombre": "Panini",
+              "precio": 28,
+              "detalle": "Pulled pork o jamón de pavo"
+            },
+            {
+              "nombre": "Crostinis pulled pork",
+              "precio": 50,
+              "detalle": "x10"
+            },
+            {
+              "nombre": "Tabla madurados-quesos",
+              "precio": 75
+            }
+          ]
+        },
+        {
+          "id": "birras",
+          "titulo": "Birras",
+          "items": [
+            {
+              "nombre": "Peroni Nastro Azzurro",
+              "precio": 15
+            },
+            {
+              "nombre": "Stella Artois",
+              "precio": 12
+            },
+            {
+              "nombre": "Corona",
+              "precio": 12
+            },
+            {
+              "nombre": "Coronita",
+              "precio": 9
+            },
+            {
+              "nombre": "Club Colombia",
+              "precio": 9
+            },
+            {
+              "nombre": "Michelado",
+              "precio": 2
+            }
+          ]
+        },
         {
           "id": "spritz",
           "titulo": "Spritz y copas",
@@ -176,61 +249,28 @@
             },
             {
               "nombre": "Mimosa",
-              "precio": 15
+              "precio": 16,
+              "detalle": "Prosecco + jugo de naranja"
             },
             {
               "nombre": "Lambrusco",
               "precio": 16,
-              "detalle": "Copa"
+              "detalle": "Vino tinto espumoso"
             },
             {
               "nombre": "Prosecco",
               "precio": 16,
-              "detalle": "Copa"
+              "detalle": "Vino blanco espumoso"
             },
             {
               "nombre": "Vino tinto",
               "precio": 18,
-              "detalle": "Copa"
+              "detalle": "Merlot o Malbec"
             },
             {
               "nombre": "Vino blanco",
               "precio": 18,
-              "detalle": "Copa"
-            }
-          ]
-        },
-        {
-          "id": "birras",
-          "titulo": "Birras",
-          "items": [
-            {
-              "nombre": "Peroni Nastro Azzurro",
-              "precio": 15
-            },
-            {
-              "nombre": "Stella Artois",
-              "precio": 12
-            },
-            {
-              "nombre": "Club Colombia",
-              "precio": 9
-            },
-            {
-              "nombre": "Coronita",
-              "precio": 9
-            },
-            {
-              "nombre": "Águila",
-              "precio": 7
-            },
-            {
-              "nombre": "Pilsen",
-              "precio": 7
-            },
-            {
-              "nombre": "Vaso michelado",
-              "precio": 2
+              "detalle": "Sauvignon Blanc"
             }
           ]
         },
@@ -239,49 +279,109 @@
           "titulo": "Sin alcohol",
           "items": [
             {
-              "nombre": "Coca-Cola",
-              "precio": 5.9,
-              "detalle": "Con o sin azúcar"
+              "nombre": "Coca Cola",
+              "precio": 5.9
             },
             {
               "nombre": "Agua",
-              "precio": 6.9,
-              "detalle": "Con o sin gas"
+              "precio": 5.9
+            },
+            {
+              "nombre": "Soda Hatsu",
+              "precio": 6.9
             },
             {
               "nombre": "Té Hatsu",
               "precio": 8.9
             },
             {
-              "nombre": "Soda Hatsu",
-              "precio": 9.9
-            },
-            {
-              "nombre": "Red Bull",
-              "precio": 10.9
-            },
-            {
               "nombre": "Sanpellegrino Zero",
-              "precio": 13.9
+              "precio": 13.9,
+              "detalle": "Granada/Naranja, Limonada, Melocotón/Clement, Naranja roja"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "botanici",
+      "titulo": "Botanici",
+      "grupos": [
+        {
+          "id": "sodas-botanicas",
+          "titulo": "Sodas botánicas",
+          "items": [
+            {
+              "nombre": "Costa dorada",
+              "precio": 16,
+              "detalle": "Toronja rosada y blanca"
+            },
+            {
+              "nombre": "Mexico ardiente",
+              "precio": 16,
+              "detalle": "Chile ahumado y naranja"
+            },
+            {
+              "nombre": "Reino escarlata",
+              "precio": 16,
+              "detalle": "Frambuesa, hibisco y frutos rojos"
+            },
+            {
+              "nombre": "Ruta de seda",
+              "precio": 16,
+              "detalle": "Jengibre andino y asiático"
+            },
+            {
+              "nombre": "Valle de las rosas",
+              "precio": 16,
+              "detalle": "Rosa de damasco y flores"
+            },
+            {
+              "nombre": "Viñas de Francia",
+              "precio": 16,
+              "detalle": "Uva francesa y flor de saúco"
             }
           ]
         },
         {
-          "id": "picar",
-          "titulo": "Para picar",
+          "id": "spritz-de-autor",
+          "titulo": "Spritz de autor",
           "items": [
             {
-              "nombre": "Panini pulled pork",
-              "precio": 28
+              "nombre": "Hugo spritz",
+              "precio": 28,
+              "detalle": "Francia en burbujas"
             },
             {
-              "nombre": "Crostinis pulled pork",
-              "precio": 50,
-              "detalle": "x12"
+              "nombre": "Escarlata spritz",
+              "precio": 28,
+              "detalle": "Reino Unido en burbujas"
             },
             {
-              "nombre": "Tabla madurados-queso",
-              "precio": 65
+              "nombre": "Bulgaria spritz",
+              "precio": 28,
+              "detalle": "Jardín búlgaro en burbujas"
+            }
+          ]
+        },
+        {
+          "id": "cocteles-con-vino",
+          "titulo": "Cócteles con vino",
+          "items": [
+            {
+              "nombre": "Tinto de verano",
+              "precio": 22,
+              "detalle": "Vino tinto y viñas de Francia"
+            },
+            {
+              "nombre": "Vino de verano",
+              "precio": 22,
+              "detalle": "Vino blanco y viñas de Francia"
+            },
+            {
+              "nombre": "Valle rosé",
+              "precio": 22,
+              "detalle": "Vino blanco y valle de las rosas"
             }
           ]
         }
