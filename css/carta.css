@@ -17,6 +17,7 @@
   padding: 0 1rem; border-radius: 999px; border: 1.5px solid rgb(48 55 23 / 0.35);
   font-weight: 600; text-decoration: none; white-space: nowrap;
 }
+.carta__indice .carta__sub { background: var(--crema-oscura); }
 .carta__indice a:hover { background: var(--oliva); color: var(--crema); }
 
 /* Secciones y grupos */
