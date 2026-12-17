@@ -17,13 +17,16 @@ const grupo = (t) => (g) =>
   `<ul class="carta__lista">${g.items.map(item(t)).join('')}</ul></div>`;
 
 export function cartaAHtml(carta, t = (s) => s) {
+  const promos = carta.promos.length
+    ? `<ul class="carta__promos">${carta.promos.map((p) => `<li>${escapar(t(p.texto))}</li>`).join('')}</ul>`
+    : '';
+  // Las promos van siempre al final de Aperitivos; si esa sección no existe, al final de la carta.
+  const conAperitivos = carta.secciones.some((s) => s.id === 'aperitivos');
   const secciones = carta.secciones.map((s) =>
     `<section id="${s.id}" class="carta__seccion" aria-labelledby="${s.id}-titulo">` +
     `<h2 id="${s.id}-titulo">${escapar(t(s.titulo))}</h2>` +
-    `<div class="carta__grupos">${s.grupos.map(grupo(t)).join('')}</div></section>`
+    `<div class="carta__grupos">${s.grupos.map(grupo(t)).join('')}</div>` +
+    (s.id === 'aperitivos' ? promos : '') + `</section>`
   ).join('\n');
-  const promos = carta.promos.length
-    ? `\n<ul class="carta__promos">${carta.promos.map((p) => `<li>${escapar(t(p.texto))}</li>`).join('')}</ul>`
-    : '';
-  return secciones + promos;
+  return conAperitivos || !promos ? secciones : `${secciones}\n${promos}`;
 }

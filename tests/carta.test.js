@@ -37,6 +37,14 @@ test('cartaAHtml escapa y estructura', () => {
   assert.match(html, /<span class="carta__precio">\$4\.9k<\/span>/);
 });
 
+test('las promos van al final de la sección Aperitivos', () => {
+  const sec = (id) => ({ id, titulo: id, grupos: [{ id: `${id}-g`, titulo: 'G', items: [{ nombre: 'A', precio: 1 }] }] });
+  const promos = [{ texto: '2 spritz × $50k' }];
+  const html = cartaAHtml({ secciones: [sec('aperitivos'), sec('otra')], promos });
+  assert.match(html, /<section id="aperitivos"[^]*<\/div><ul class="carta__promos"><li>2 spritz × \$50k<\/li><\/ul><\/section>\n<section id="otra"/);
+  assert.match(cartaAHtml({ secciones: [sec('otra')], promos }), /<\/section>\n<ul class="carta__promos">/);
+});
+
 test('carta.html y carta-en.html están generadas con los datos actuales', async () => {
   const { traducirEn } = await import('../js/carta-en.js');
   assert.ok(leer('carta.html').includes(cartaAHtml(carta)));

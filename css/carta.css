@@ -48,7 +48,7 @@
 /* Promos */
 .carta__promos {
   display: flex; flex-wrap: wrap; gap: var(--espacio-2);
-  list-style: none; margin: 0 0 var(--espacio-5); padding: 0;
+  list-style: none; margin: var(--espacio-4) 0 0; padding: 0;
 }
 .carta__promos li {
   padding: 0.75rem 1.5rem; border-radius: 999px;
